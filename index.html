@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equestrian Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MAIN MENU -->
+  <div id="menu">
+    <div class="menu-inner">
+      <h1>🐴 Equestrian Simulator</h1>
+      <p class="subtitle">First-Person Competition Training</p>
+      <div class="discipline-cards">
+        <div class="card" data-mode="dressage">
+          <h2>Dressage</h2>
+          <p>Perform precise movements along a lettered arena. Follow the pattern, earn marks at each marker.</p>
+          <span class="badge">Pattern-based</span>
+        </div>
+        <div class="card" data-mode="jumping">
+          <h2>Show Jumping</h2>
+          <p>Navigate a course of fences in order. Time your jumps correctly to go clear.</p>
+          <span class="badge">Course-based</span>
+        </div>
+      </div>
+      <div id="level-select" style="display:none">
+        <h3>Select Test</h3>
+        <div id="level-buttons"></div>
+      </div>
+      <button id="start-btn" style="display:none">Start</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div id="move-label"></div>
+      <div id="score-display">Score: <span id="score">0</span></div>
+      <div id="timer-display">Time: <span id="timer">0.0</span>s</div>
+    </div>
+    <div id="pattern-list">
+      <h4>Pattern</h4>
+      <ul id="move-list"></ul>
+    </div>
+    <div id="compass">
+      <div id="compass-needle"></div>
+      <span id="compass-dir">N</span>
+    </div>
+    <div id="center-msg"></div>
+    <div id="arena-map">
+      <canvas id="minimap" width="150" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results" class="hidden">
+    <div class="results-inner">
+      <h2 id="results-title">Test Complete</h2>
+      <div id="results-body"></div>
+      <div class="results-actions">
+        <button id="retry-btn">Retry</button>
+        <button id="menu-btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="game-canvas"></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
