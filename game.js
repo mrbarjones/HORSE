@@ -1,4 +1,7 @@
 // game.js – Equestrian Simulator
+if (typeof THREE === 'undefined') {
+  console.error('Three.js not loaded — game cannot start.');
+} else
 (function () {
   'use strict';
 

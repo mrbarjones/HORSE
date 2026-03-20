@@ -67,7 +67,14 @@
 
   <canvas id="game-canvas"></canvas>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if (typeof THREE === 'undefined') {
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:16px;font-family:Georgia,serif;color:#c9a84c;background:#1a1a2e;"><h2>Failed to load Three.js</h2><p style="color:#8a7d6a">Check your internet connection and refresh.</p></div>';
+      }
+    });
+  </script>
   <script src="game.js"></script>
 </body>
 </html>
